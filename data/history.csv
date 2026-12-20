@@ -1,0 +1,6 @@
+date,method,sites,ok,challenge,blocked,error,skipped,ok_pct
+2026-12-20,curl,471,360,56,50,5,0,77.3
+2026-12-20,curl_cffi,471,400,51,17,3,0,85.5
+2026-12-20,chromium,471,343,56,61,11,0,74.6
+2026-12-20,patchright,471,409,47,15,0,0,86.8
+2026-12-20,residential,62,40,11,10,1,0,65.6

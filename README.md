@@ -7,7 +7,21 @@ from a plain HTTP request to a stealth browser on a residential IP, and publishe
 **Browse it:** https://proxyhatcom.github.io/scrapeability-index/ (search a site, see what it takes to open it)
 
 <!-- stats:start -->
-The first daily run has not finished yet. Its numbers will appear here.
+**23% of the top 500 websites refuse a plain HTTP request.** 13% still refuse a stealth browser on a datacenter IP; a residential IP opened 40 of the 61 we have retried.
+
+Run of 2026-12-20 · 471 sites reached · 27 skipped by robots.txt · Tranco list 29479
+
+| Method | IP | Refused (challenge or block) |
+|---|---|---|
+| curl with Chrome headers | datacenter | 106 of 466 (23%) |
+| curl_cffi (Chrome TLS fingerprint) | datacenter | 68 of 468 (15%) |
+| Headless Chromium (Playwright) | datacenter | 117 of 460 (25%) |
+| Stealth Chrome (Patchright) | datacenter | 62 of 471 (13%) |
+| Stealth Chrome via ProxyHat | residential | 21 of 61 retried (34%) |
+
+Residential retries run under a daily traffic budget, so the residential numbers are the latest result of each site the datacenter stealth browser could not open; every result carries its date (`as_of`).
+
+Anti-bot vendors seen most: cloudflare 178, akamai 68, datadome 13, aws-waf 11, perimeterx 10, kasada 5.
 <!-- stats:end -->
 
 ![Share of the top websites that refuse each method](data/chart.svg)
