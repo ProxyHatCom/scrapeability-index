@@ -1,0 +1,5 @@
+tranco_list_id=29479
+tranco_url=https://tranco-list.eu/list/29479
+crux_month=202611
+crux_url=https://github.com/zakird/crux-top-lists/blob/main/data/global/202611.csv.gz
+count=500

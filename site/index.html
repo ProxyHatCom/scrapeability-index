@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scrapeability Index: which top websites block bots, and what gets through</title>
+<meta name="description" content="Open daily data: the homepages of 500 top websites, opened every day with curl, curl_cffi, headless Chromium, a stealth browser and a residential IP. Which anti-bot vendor each one runs and what it takes to get the real page.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="wrap">
+  <p class="eyebrow">Open data · updated daily · CC BY 4.0</p>
+  <h1>Scrapeability Index</h1>
+  <p class="lede">Every day a GitHub Actions run opens the homepages of the top <span data-k="sites">500</span> websites
+    five ways, from a plain HTTP request to a stealth browser on a residential IP, and records who let it in.</p>
+  <p class="meta" id="meta">Loading the latest run…</p>
+</header>
+
+<main class="wrap">
+  <section class="tiles" aria-label="Latest run in numbers">
+    <div class="tile"><span class="big" id="t-curl">–</span><span class="cap">refuse a plain HTTP request</span></div>
+    <div class="tile"><span class="big" id="t-stealth">–</span><span class="cap">still refuse a stealth browser on a datacenter IP</span></div>
+    <div class="tile"><span class="big" id="t-res">–</span><span class="cap" id="t-res-cap">of those opened with a residential IP</span></div>
+    <div class="tile"><span class="big" id="t-vendor">–</span><span class="cap" id="t-vendor-cap">most common anti-bot vendor</span></div>
+  </section>
+
+  <section class="lookup" aria-labelledby="lookup-h">
+    <h2 id="lookup-h">What does it take to open a site?</h2>
+    <form id="lookup-form" class="lookup-form" autocomplete="off">
+      <label for="lookup" class="sr">Website</label>
+      <input id="lookup" list="domains" placeholder="amazon.com" spellcheck="false">
+      <datalist id="domains"></datalist>
+      <button type="submit">Check</button>
+    </form>
+    <div id="card" class="card" hidden></div>
+  </section>
+
+  <section aria-labelledby="table-h">
+    <div class="section-head">
+      <h2 id="table-h">All sites</h2>
+      <p class="hint">Cheapest method first. A site the stealth browser opened was not retried on a residential IP.</p>
+    </div>
+    <div class="filters" role="group" aria-label="Filter the table">
+      <label>Search <input id="q" type="search" placeholder="domain" spellcheck="false"></label>
+      <label>Anti-bot vendor <select id="f-vendor"><option value="">Any</option></select></label>
+      <label>Needs <select id="f-needs"><option value="">Anything</option></select></label>
+      <span class="count" id="count" aria-live="polite"></span>
+    </div>
+    <div class="legend" aria-hidden="true">
+      <span><i class="o ok">✓</i> real page</span>
+      <span><i class="o challenge">?</i> challenge or captcha</span>
+      <span><i class="o blocked">✕</i> blocked</span>
+      <span><i class="o error">!</i> error</span>
+      <span><i class="o skipped">·</i> not run</span>
+    </div>
+    <div class="table-wrap">
+      <table id="table">
+        <thead>
+          <tr>
+            <th scope="col" class="num">Rank</th>
+            <th scope="col">Site</th>
+            <th scope="col" title="curl with the headers Chrome sends">curl</th>
+            <th scope="col" title="curl_cffi impersonating Chrome's TLS and HTTP/2 fingerprint">curl_cffi</th>
+            <th scope="col" title="Playwright's bundled Chromium, headless, unmodified">Headless</th>
+            <th scope="col" title="Patchright driving Google Chrome with a window, datacenter IP">Stealth</th>
+            <th scope="col" title="The same stealth browser through a ProxyHat residential IP (US)">Residential</th>
+            <th scope="col">Anti-bot</th>
+            <th scope="col">Needs</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="trend-h">
+    <div class="section-head">
+      <h2 id="trend-h">Refusal rate by method, day by day</h2>
+      <p class="hint">Of the sites each method got an answer from, the share that answered with a challenge or a block. Datacenter IPs (GitHub Actions runners).</p>
+    </div>
+    <div class="chart" id="trend"></div>
+    <details class="table-view">
+      <summary>Show the numbers</summary>
+      <div class="table-wrap"><table id="trend-table"></table></div>
+    </details>
+  </section>
+
+  <section class="about" aria-labelledby="about-h">
+    <h2 id="about-h">How it works</h2>
+    <ul>
+      <li><strong>Sites:</strong> the top of the <a id="tranco-link" href="https://tranco-list.eu/">Tranco list</a>, kept only if
+        Chrome users actually visit them (Chrome UX Report), without adult, gambling, banking or government sites.</li>
+      <li><strong>Homepages only,</strong> once a day. robots.txt is respected: a site that disallows <code>/</code> is not opened.</li>
+      <li><strong>Methods:</strong> curl with Chrome headers · curl_cffi with Chrome's TLS fingerprint · headless Chromium ·
+        Patchright stealth Chrome · the same stealth Chrome through a residential IP.</li>
+      <li><strong>Outcome:</strong> the real page, a challenge (JavaScript check or captcha), a block, or an error, read from the
+        status code, headers, cookies and page body. Vendors are detected from their headers, cookies and scripts.</li>
+      <li>The residential column runs through <a href="https://proxyhat.com/?utm_source=scrapeability-index&amp;utm_medium=pages">ProxyHat</a>
+        residential proxies (150+ countries; this run uses US IPs), only on the sites the datacenter stealth browser could not open.</li>
+    </ul>
+    <p class="downloads">Data: <a href="data/latest.json">latest.json</a> · <a href="data/history.csv">history.csv</a> ·
+      <a id="daily-csv" href="#">today's CSV</a> · <a href="https://github.com/ProxyHatCom/scrapeability-index">GitHub repository and methodology</a></p>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Data: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, credit “Scrapeability Index by ProxyHat”.
+    Code: MIT. A <a href="https://proxyhat.com/?utm_source=scrapeability-index&amp;utm_medium=pages">ProxyHat</a> open-data project.</p>
+</footer>
+
+<div id="tip" class="tip" role="status" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
