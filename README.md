@@ -7,21 +7,21 @@ from a plain HTTP request to a stealth browser on a residential IP, and publishe
 **Browse it:** https://proxyhatcom.github.io/scrapeability-index/ (search a site, see what it takes to open it)
 
 <!-- stats:start -->
-**24% of the top 500 websites refuse a plain HTTP request.** 10% still refuse a stealth browser on a datacenter IP; a residential IP opened 29 of the 46 we have retried.
+**24% of the top 500 websites refuse a plain HTTP request.** 6% still refuse a stealth browser on a datacenter IP; a residential IP opened 18 of the 30 we have retried.
 
-Run of 2026-12-21 · 471 sites reached · 27 skipped by robots.txt · Tranco list 29479
+Run of 2026-12-22 · 471 sites reached · 27 skipped by robots.txt · Tranco list 29479
 
 | Method | IP | Refused (challenge or block) |
 |---|---|---|
-| curl with Chrome headers | datacenter | 112 of 465 (24%) |
-| curl_cffi (Chrome TLS fingerprint) | datacenter | 69 of 470 (15%) |
-| Headless Chromium (Playwright) | datacenter | 115 of 461 (25%) |
-| Stealth Chrome (Patchright) | datacenter | 46 of 468 (10%) |
-| Stealth Chrome via ProxyHat | residential | 17 of 46 retried (37%) |
+| curl with Chrome headers | datacenter | 110 of 464 (24%) |
+| curl_cffi (Chrome TLS fingerprint) | datacenter | 64 of 468 (14%) |
+| Headless Chromium (Playwright) | datacenter | 117 of 462 (25%) |
+| Stealth Chrome (Patchright) | datacenter | 30 of 470 (6%) |
+| Stealth Chrome via ProxyHat | residential | 12 of 30 retried (40%) |
 
 Residential retries run under a daily traffic budget, so the residential numbers are the latest result of each site the datacenter stealth browser could not open; every result carries its date (`as_of`).
 
-Anti-bot vendors seen most: cloudflare 180, akamai 69, perimeterx 11, datadome 11, aws-waf 11, kasada 6.
+Anti-bot vendors seen most: cloudflare 176, akamai 68, datadome 12, aws-waf 11, perimeterx 10, kasada 5.
 <!-- stats:end -->
 
 ![Share of the top websites that refuse each method](data/chart.svg)
