@@ -36,7 +36,7 @@ Each method is a rung on a ladder. A site "needs" the cheapest rung that got its
 | `curl_cffi` | [curl_cffi](https://github.com/lexiforest/curl_cffi) impersonating Chrome: same TLS and HTTP/2 fingerprint as the browser, no JavaScript. | GitHub runner (datacenter) |
 | `chromium` | Playwright's bundled Chromium, headless, no changes. The default a tutorial gives you. | GitHub runner (datacenter) |
 | `patchright` | [Patchright](https://github.com/Kaliiiiiiiiii-Vinyzu/patchright-python) driving real Google Chrome with a window (under Xvfb). The usual "stealth" setup. | GitHub runner (datacenter) |
-| `residential` | The same stealth Chrome through a residential IP from [ProxyHat](https://proxyhat.com/?utm_source=scrapeability-index&utm_medium=github&utm_campaign=readme) (US, one sticky IP per site). | Residential |
+| `residential` | The same stealth Chrome through a residential IP from [ProxyHat](https://proxyhat.com/?utm_source=github&utm_medium=referral&utm_campaign=scrapeability-index) (US, one sticky IP per site). | Residential |
 
 The `residential` column only runs on sites the stealth browser could not open from the runner,
 so it answers one question: is the datacenter IP the thing that gets you blocked?
