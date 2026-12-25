@@ -93,6 +93,8 @@ print(hist.pivot(index="date", columns="method", values="ok_pct").tail())
 
 ## Methodology
 
+What the first five runs showed: [Here is what gets refused](https://proxyhat.com/blog/popular-websites-refuse-scrapers-data?utm_source=github&utm_medium=referral&utm_campaign=scrapeability-index).
+
 - **Site list.** [Tranco](https://tranco-list.eu/) list (the ID is in [`sites/SOURCE.txt`](sites/SOURCE.txt)),
   kept only where the domain's homepage is in the [Chrome UX Report](https://github.com/zakird/crux-top-lists)
   global top list for the same period. That drops API hosts, CDNs and trackers nobody opens as a page,
