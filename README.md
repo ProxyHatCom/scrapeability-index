@@ -63,9 +63,10 @@ The residential numbers count the latest residential result of each site (see `a
 
 `vendors` is the anti-bot or WAF product we could see on the response (headers, cookies, script hosts):
 Akamai, Cloudflare, DataDome, PerimeterX (HUMAN), Kasada, Imperva, AWS WAF, DDoS-Guard, Qrator and others.
-A site counts as Cloudflare when an HTTP client saw it or a browser got a Cloudflare challenge. In the `vendors`
-column of the daily files up to 2026-12-24, the browser rows were filled from every cookie in the profile, embedded
-third parties included, so they can name a vendor the site itself does not use.
+A site counts as Cloudflare when an HTTP client saw it or a browser got a Cloudflare challenge. In the daily
+files up to 2026-12-24, browser `vendors` also counted every cookie in the profile, embedded third parties
+included, so they can name a vendor the site itself does not use. This applies to the `vendors` column of the
+browser rows in the CSV and, in the JSON, to `vendors` of the browser results and of the site as a whole.
 Seeing a vendor does not mean the request was blocked: most protected sites serve the real page to clients they trust.
 `captcha` names the CAPTCHA widget when one was shown. `resolved` is `true` when a browser saw a challenge
 that passed on its own within 15 seconds.

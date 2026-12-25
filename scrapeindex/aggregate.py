@@ -36,8 +36,9 @@ from .detect import BLOCKED, CHALLENGE, ERROR, OK
 SKIPPED = "skipped"  # not opened on purpose: robots.txt or the traffic budget
 OUTCOMES = [OK, CHALLENGE, BLOCKED, ERROR, SKIPPED]
 
-# What it takes to open the site, by the cheapest method that got the real page.
 HTTP_METHODS = ("curl", "curl_cffi")
+
+# What it takes to open the site, by the cheapest method that got the real page.
 NEEDS = {
     "curl": "plain HTTP",
     "curl_cffi": "browser TLS fingerprint",
