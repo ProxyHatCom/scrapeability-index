@@ -1081,9 +1081,7 @@
 "as_of": "2026-12-24"
 }
 },
-"vendors": [
-"cloudflare"
-],
+"vendors": [],
 "needs": "plain HTTP"
 },
 {
@@ -1700,8 +1698,7 @@
 }
 },
 "vendors": [
-"akamai",
-"cloudflare"
+"akamai"
 ],
 "needs": "plain HTTP"
 },
@@ -3436,7 +3433,6 @@
 }
 },
 "vendors": [
-"cloudflare",
 "datadome"
 ],
 "needs": "plain HTTP"
@@ -3793,9 +3789,7 @@
 "as_of": "2026-12-24"
 }
 },
-"vendors": [
-"cloudflare"
-],
+"vendors": [],
 "needs": "plain HTTP"
 },
 {
@@ -4060,8 +4054,7 @@
 }
 },
 "vendors": [
-"akamai",
-"cloudflare"
+"akamai"
 ],
 "needs": "plain HTTP"
 },
@@ -4350,9 +4343,7 @@
 "as_of": "2026-12-24"
 }
 },
-"vendors": [
-"cloudflare"
-],
+"vendors": [],
 "needs": "plain HTTP"
 },
 {
@@ -4504,9 +4495,7 @@
 "as_of": "2026-12-24"
 }
 },
-"vendors": [
-"cloudflare"
-],
+"vendors": [],
 "needs": "plain HTTP"
 },
 {
@@ -5093,9 +5082,7 @@
 "as_of": "2026-12-24"
 }
 },
-"vendors": [
-"cloudflare"
-],
+"vendors": [],
 "needs": "plain HTTP"
 },
 {
@@ -5215,8 +5202,7 @@
 }
 },
 "vendors": [
-"akamai",
-"cloudflare"
+"akamai"
 ],
 "needs": "plain HTTP"
 },
@@ -5459,9 +5445,7 @@
 "as_of": "2026-12-24"
 }
 },
-"vendors": [
-"cloudflare"
-],
+"vendors": [],
 "needs": "plain HTTP"
 },
 {
@@ -6200,9 +6184,7 @@
 "as_of": "2026-12-24"
 }
 },
-"vendors": [
-"cloudflare"
-],
+"vendors": [],
 "needs": "plain HTTP"
 },
 {
@@ -8009,8 +7991,7 @@
 }
 },
 "vendors": [
-"akamai",
-"cloudflare"
+"akamai"
 ],
 "needs": "plain HTTP"
 },
@@ -9239,9 +9220,7 @@
 "as_of": "2026-12-24"
 }
 },
-"vendors": [
-"cloudflare"
-],
+"vendors": [],
 "needs": "plain HTTP"
 },
 {
@@ -9786,9 +9765,7 @@
 "as_of": "2026-12-24"
 }
 },
-"vendors": [
-"cloudflare"
-],
+"vendors": [],
 "needs": "plain HTTP"
 },
 {
@@ -9843,8 +9820,7 @@
 }
 },
 "vendors": [
-"aws-waf",
-"cloudflare"
+"aws-waf"
 ],
 "needs": "plain HTTP"
 },
@@ -9953,8 +9929,7 @@
 }
 },
 "vendors": [
-"akamai",
-"cloudflare"
+"akamai"
 ],
 "needs": "browser TLS fingerprint"
 },
@@ -10527,9 +10502,7 @@
 "as_of": "2026-12-24"
 }
 },
-"vendors": [
-"cloudflare"
-],
+"vendors": [],
 "needs": "plain HTTP"
 },
 {
@@ -11070,9 +11043,7 @@
 "as_of": "2026-12-24"
 }
 },
-"vendors": [
-"cloudflare"
-],
+"vendors": [],
 "needs": "plain HTTP"
 },
 {
@@ -11293,9 +11264,7 @@
 "as_of": "2026-12-24"
 }
 },
-"vendors": [
-"cloudflare"
-],
+"vendors": [],
 "needs": "plain HTTP"
 },
 {
@@ -11642,8 +11611,7 @@
 }
 },
 "vendors": [
-"akamai",
-"cloudflare"
+"akamai"
 ],
 "needs": "plain HTTP"
 },
@@ -11750,8 +11718,7 @@
 }
 },
 "vendors": [
-"aws-waf",
-"cloudflare"
+"aws-waf"
 ],
 "needs": "plain HTTP"
 },
@@ -12368,8 +12335,7 @@
 }
 },
 "vendors": [
-"aws-waf",
-"cloudflare"
+"aws-waf"
 ],
 "needs": "stealth browser"
 },
@@ -12688,9 +12654,7 @@
 "as_of": "2026-12-24"
 }
 },
-"vendors": [
-"cloudflare"
-],
+"vendors": [],
 "needs": "plain HTTP"
 },
 {
@@ -13416,7 +13380,6 @@
 }
 },
 "vendors": [
-"cloudflare",
 "qrator"
 ],
 "needs": "none of our methods"
@@ -13760,9 +13723,7 @@
 "as_of": "2026-12-24"
 }
 },
-"vendors": [
-"cloudflare"
-],
+"vendors": [],
 "needs": "plain HTTP"
 },
 {
@@ -13814,9 +13775,7 @@
 "as_of": "2026-12-24"
 }
 },
-"vendors": [
-"cloudflare"
-],
+"vendors": [],
 "needs": "plain HTTP"
 },
 {
@@ -14270,9 +14229,7 @@
 "as_of": "2026-12-24"
 }
 },
-"vendors": [
-"cloudflare"
-],
+"vendors": [],
 "needs": "plain HTTP"
 },
 {
@@ -14856,9 +14813,7 @@
 "as_of": "2026-12-24"
 }
 },
-"vendors": [
-"cloudflare"
-],
+"vendors": [],
 "needs": "plain HTTP"
 },
 {
@@ -15259,8 +15214,7 @@
 }
 },
 "vendors": [
-"akamai",
-"cloudflare"
+"akamai"
 ],
 "needs": "plain HTTP"
 },
@@ -15415,9 +15369,7 @@
 "as_of": "2026-12-24"
 }
 },
-"vendors": [
-"cloudflare"
-],
+"vendors": [],
 "needs": "plain HTTP"
 },
 {
@@ -15471,9 +15423,7 @@
 "as_of": "2026-12-24"
 }
 },
-"vendors": [
-"cloudflare"
-],
+"vendors": [],
 "needs": "plain HTTP"
 },
 {
@@ -15877,9 +15827,7 @@
 "as_of": "2026-12-24"
 }
 },
-"vendors": [
-"cloudflare"
-],
+"vendors": [],
 "needs": "plain HTTP"
 },
 {
@@ -16153,9 +16101,7 @@
 "as_of": "2026-12-24"
 }
 },
-"vendors": [
-"cloudflare"
-],
+"vendors": [],
 "needs": "plain HTTP"
 },
 {
@@ -16780,9 +16726,7 @@
 "as_of": "2026-12-24"
 }
 },
-"vendors": [
-"cloudflare"
-],
+"vendors": [],
 "needs": "plain HTTP"
 },
 {
@@ -17408,8 +17352,7 @@
 }
 },
 "vendors": [
-"akamai",
-"cloudflare"
+"akamai"
 ],
 "needs": "plain HTTP"
 },
@@ -17844,9 +17787,7 @@
 "as_of": "2026-12-24"
 }
 },
-"vendors": [
-"cloudflare"
-],
+"vendors": [],
 "needs": "plain HTTP"
 },
 {
@@ -18344,9 +18285,7 @@
 "as_of": "2026-12-24"
 }
 },
-"vendors": [
-"cloudflare"
-],
+"vendors": [],
 "needs": "plain HTTP"
 },
 {
@@ -18512,9 +18451,7 @@
 "as_of": "2026-12-24"
 }
 },
-"vendors": [
-"cloudflare"
-],
+"vendors": [],
 "needs": "plain HTTP"
 },
 {
@@ -18624,8 +18561,7 @@
 }
 },
 "vendors": [
-"akamai",
-"cloudflare"
+"akamai"
 ],
 "needs": "plain HTTP"
 },
@@ -19186,9 +19122,7 @@
 "as_of": "2026-12-24"
 }
 },
-"vendors": [
-"cloudflare"
-],
+"vendors": [],
 "needs": "plain HTTP"
 },
 {
@@ -20166,9 +20100,7 @@
 "as_of": "2026-12-24"
 }
 },
-"vendors": [
-"cloudflare"
-],
+"vendors": [],
 "needs": "plain HTTP"
 },
 {
@@ -22268,9 +22200,7 @@
 "as_of": "2026-12-24"
 }
 },
-"vendors": [
-"cloudflare"
-],
+"vendors": [],
 "needs": "plain HTTP"
 },
 {
@@ -22462,7 +22392,6 @@
 }
 },
 "vendors": [
-"cloudflare",
 "kasada"
 ],
 "needs": "plain HTTP"
@@ -24002,9 +23931,7 @@
 "as_of": "2026-12-24"
 }
 },
-"vendors": [
-"cloudflare"
-],
+"vendors": [],
 "needs": "plain HTTP"
 },
 {
@@ -24106,9 +24033,7 @@
 "as_of": "2026-12-24"
 }
 },
-"vendors": [
-"cloudflare"
-],
+"vendors": [],
 "needs": "plain HTTP"
 },
 {
@@ -25183,9 +25108,7 @@
 "as_of": "2026-12-24"
 }
 },
-"vendors": [
-"cloudflare"
-],
+"vendors": [],
 "needs": "plain HTTP"
 },
 {
@@ -25557,9 +25480,7 @@
 "as_of": "2026-12-24"
 }
 },
-"vendors": [
-"cloudflare"
-],
+"vendors": [],
 "needs": "plain HTTP"
 },
 {
@@ -25663,9 +25584,7 @@
 "as_of": "2026-12-24"
 }
 },
-"vendors": [
-"cloudflare"
-],
+"vendors": [],
 "needs": "plain HTTP"
 },
 {
@@ -25719,9 +25638,7 @@
 "as_of": "2026-12-24"
 }
 },
-"vendors": [
-"cloudflare"
-],
+"vendors": [],
 "needs": "plain HTTP"
 },
 {
@@ -25941,7 +25858,6 @@
 }
 },
 "vendors": [
-"cloudflare",
 "imperva"
 ],
 "needs": "browser TLS fingerprint"
@@ -26636,7 +26552,7 @@
 "residential_tested": 35,
 "residential_ok": 20,
 "vendors": {
-"cloudflare": 182,
+"cloudflare": 132,
 "akamai": 67,
 "aws-waf": 12,
 "datadome": 12,

@@ -37,6 +37,7 @@ SKIPPED = "skipped"  # not opened on purpose: robots.txt or the traffic budget
 OUTCOMES = [OK, CHALLENGE, BLOCKED, ERROR, SKIPPED]
 
 # What it takes to open the site, by the cheapest method that got the real page.
+HTTP_METHODS = ("curl", "curl_cffi")
 NEEDS = {
     "curl": "plain HTTP",
     "curl_cffi": "browser TLS fingerprint",
@@ -78,6 +79,17 @@ def needs(results: dict[str, dict]) -> str:
     return "none of our methods"
 
 
+def site_vendors(results: dict[str, dict]) -> list[str]:
+    """Vendors seen on the site by any method. Cloudflare sits in front of the whole site, so an HTTP
+    client sees it too; seen by a browser alone, it was a cookie of an embedded third party, unless
+    the browser got Cloudflare's own challenge or block page."""
+    found = {v for r in results.values() for v in r["vendors"]}
+    if not any("cloudflare" in r["vendors"] and (m in HTTP_METHODS or r["reason"].startswith("cloudflare-"))
+               for m, r in results.items()):
+        found.discard("cloudflare")
+    return sorted(found)
+
+
 def build_sites(date: str, targets: list[dict], by_method: dict[str, dict[str, dict]],
                 previous: dict[str, dict], carry: bool = True) -> list[dict]:
     """carry=True (latest.json): a site residential did not reach today keeps its last result."""
@@ -104,7 +116,7 @@ def build_sites(date: str, targets: list[dict], by_method: dict[str, dict[str, d
             if carry and dc_failed and (cur is None or cur["outcome"] == SKIPPED) and prev and prev["outcome"] != SKIPPED:
                 results["residential"] = prev
         site["results"] = results
-        site["vendors"] = sorted({v for r in results.values() for v in r["vendors"]})
+        site["vendors"] = site_vendors(results)
         if t["robots_allowed"]:
             site["needs"] = needs(results)
         else:

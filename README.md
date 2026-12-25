@@ -21,7 +21,7 @@ Run of 2026-12-24 · 469 sites reached · 27 skipped by robots.txt · Tranco lis
 
 Residential retries run under a daily traffic budget, so the residential numbers are the latest result of each site the datacenter stealth browser could not open; every result carries its date (`as_of`).
 
-Anti-bot vendors seen most: cloudflare 182, akamai 67, aws-waf 12, datadome 12, perimeterx 10, qrator 5.
+Anti-bot vendors seen most: cloudflare 132, akamai 67, aws-waf 12, datadome 12, perimeterx 10, qrator 5.
 <!-- stats:end -->
 
 ![Share of the top websites that refuse each method](data/chart.svg)
@@ -63,6 +63,9 @@ The residential numbers count the latest residential result of each site (see `a
 
 `vendors` is the anti-bot or WAF product we could see on the response (headers, cookies, script hosts):
 Akamai, Cloudflare, DataDome, PerimeterX (HUMAN), Kasada, Imperva, AWS WAF, DDoS-Guard, Qrator and others.
+A site counts as Cloudflare when an HTTP client saw it or a browser got a Cloudflare challenge. In the `vendors`
+column of the daily files up to 2026-12-24, the browser rows were filled from every cookie in the profile, embedded
+third parties included, so they can name a vendor the site itself does not use.
 Seeing a vendor does not mean the request was blocked: most protected sites serve the real page to clients they trust.
 `captcha` names the CAPTCHA widget when one was shown. `resolved` is `true` when a browser saw a challenge
 that passed on its own within 15 seconds.
@@ -101,8 +104,8 @@ print(hist.pivot(index="date", columns="method", values="ok_pct").tail())
 - **Fresh state.** Every browser visit starts with an empty profile. Images, media, fonts and stylesheets are not
   downloaded; anti-bot scripts do not need them. A browser result is judged once the HTML is parsed; a challenge or
   block page gets 15 more seconds to pass on its own.
-- **Where it runs.** GitHub-hosted Ubuntu runners, so the first four columns are datacenter IPs (Microsoft Azure).
-  Runner IPs change between days, which is part of the noise.
+- **Where it runs.** GitHub-hosted Ubuntu runners, so the first four columns are datacenter IPs (Microsoft Azure or
+  AWS, depending on the runner). Runner IPs change between days, which is part of the noise.
 - **Classification.** [`scrapeindex/detect.py`](scrapeindex/detect.py) holds every rule, each one covered by
   [`tests/test_detect.py`](tests/test_detect.py). If a site is classified wrong, open an issue with the domain and
   the date.

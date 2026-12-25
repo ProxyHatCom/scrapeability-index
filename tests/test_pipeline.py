@@ -291,3 +291,18 @@ def test_residential_kept_when_patchright_missing(tmp_path):
     kept = {s["domain"]: s["results"].get("residential", {}).get("as_of") for s in latest["sites"]}
     assert kept["hard.com"] == kept["wall.com"] == "2026-12-20"
     assert kept["open.com"] is None
+
+
+def test_cloudflare_seen_only_by_a_browser_is_not_the_sites_vendor(tmp_path):
+    targets = [target(1, "embed.com"), target(2, "own.com"), target(3, "walled.com")]
+    results = [res("embed.com", "curl", "ok"), res("embed.com", "chromium", "ok", vendors="cloudflare|perimeterx"),
+               res("own.com", "curl", "ok", vendors="cloudflare"), res("own.com", "chromium", "ok"),
+               res("walled.com", "curl", "error", "connect-timeout"),
+               res("walled.com", "chromium", "challenge", "cloudflare-challenge", "cloudflare")]
+    write_day(tmp_path / "in", targets, results)
+    agg.aggregate("2026-12-20", tmp_path / "in", tmp_path / "data", tmp_path / "none.md")
+
+    latest = json.loads((tmp_path / "data" / "latest.json").read_text())
+    assert {s["domain"]: s["vendors"] for s in latest["sites"]} == {
+        "embed.com": ["perimeterx"], "own.com": ["cloudflare"], "walled.com": ["cloudflare"]}
+    assert latest["summary"]["vendors"] == {"cloudflare": 2, "perimeterx": 1}

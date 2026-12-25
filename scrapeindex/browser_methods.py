@@ -171,7 +171,9 @@ async def _observe(ctx, page, tracker: _Tracker) -> Observation:
     except Exception:  # navigating right now; try once more
         await asyncio.sleep(1)
         body = await page.content()
-    cookies = [c["name"] for c in await ctx.cookies()]
+    # Only the cookies this page's own URL gets: an embedded widget on another domain sets its
+    # vendor's cookies too (__cf_bm above all), and those say nothing about the site.
+    cookies = [c["name"] for c in await ctx.cookies(page.url)]
     return Observation(status=status, headers=headers, cookies=cookies, body=body, final_url=page.url)
 
 
