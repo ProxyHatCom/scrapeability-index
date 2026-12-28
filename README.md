@@ -7,17 +7,17 @@ from a plain HTTP request to a stealth browser on a residential IP, and publishe
 **Browse it:** https://proxyhatcom.github.io/scrapeability-index/ (search a site, see what it takes to open it)
 
 <!-- stats:start -->
-**23% of the top 500 websites refuse a plain HTTP request.** 11% still refuse a stealth browser on a datacenter IP; a residential IP opened 32 of the 50 we have retried.
+**23% of the top 500 websites refuse a plain HTTP request.** 8% still refuse a stealth browser on a datacenter IP; a residential IP opened 25 of the 39 we have retried.
 
-Run of 2026-12-27 · 470 sites reached · 27 skipped by robots.txt · Tranco list 29479
+Run of 2026-12-28 · 470 sites reached · 27 skipped by robots.txt · Tranco list 29479
 
 | Method | IP | Refused (challenge or block) |
 |---|---|---|
-| curl with Chrome headers | datacenter | 109 of 466 (23%) |
-| curl_cffi (Chrome TLS fingerprint) | datacenter | 74 of 467 (16%) |
-| Headless Chromium (Playwright) | datacenter | 118 of 462 (26%) |
-| Stealth Chrome (Patchright) | datacenter | 50 of 466 (11%) |
-| Stealth Chrome via ProxyHat | residential | 18 of 50 retried (36%) |
+| curl with Chrome headers | datacenter | 108 of 460 (23%) |
+| curl_cffi (Chrome TLS fingerprint) | datacenter | 67 of 469 (14%) |
+| Headless Chromium (Playwright) | datacenter | 118 of 461 (26%) |
+| Stealth Chrome (Patchright) | datacenter | 39 of 470 (8%) |
+| Stealth Chrome via ProxyHat | residential | 14 of 39 retried (36%) |
 
 Residential retries run under a daily traffic budget, so the residential numbers are the latest result of each site the datacenter stealth browser could not open; every result carries its date (`as_of`).
 
